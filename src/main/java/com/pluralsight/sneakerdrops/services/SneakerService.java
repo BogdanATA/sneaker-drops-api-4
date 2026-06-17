@@ -5,7 +5,9 @@ import com.pluralsight.sneakerdrops.data.SneakerRepository;
 import com.pluralsight.sneakerdrops.models.Brand;
 import com.pluralsight.sneakerdrops.models.Sneaker;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -54,6 +56,9 @@ public class SneakerService {
     }
 
     public void delete(long id) {
+        if (!sneakerRepository.existsById(id)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No sneaker found with id: " + id);
+        }
         sneakerRepository.deleteById(id);
     }
 
@@ -63,7 +68,7 @@ public class SneakerService {
     }
 
     public Sneaker findById(long id) {
-        return sneakerRepository.findById(id).orElse(null);
+        return sneakerRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No sneaker found with id: " + id));
     }
 
 

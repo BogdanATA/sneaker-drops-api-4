@@ -1,6 +1,7 @@
 package com.pluralsight.sneakerdrops.models;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 @Entity
 public class Sneaker {
@@ -9,11 +10,18 @@ public class Sneaker {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Model name is required")
+    @Size(min = 2, message = "Model name must be atleast 2 characters")
     private String model;
+
+    @DecimalMin(value = "0.0", message = "Price cannot be negative")
     private double price;
+
+    @Min(value = 1950, message = "Release year must be 1950 or later")
     private int releaseYear;
 
     @ManyToOne(optional = false)
+    @NotNull(message = "Brand is required")
     private Brand brand;
 
     public Sneaker() {
